@@ -1,0 +1,10 @@
+{
+  "name": "publish-tools-ci-test",
+  "version": "0.1.0",
+  "description": "publish-tools 的 CI 打包与发布流程测试项目",
+  "main": "index.js",
+  "scripts": {
+    "test": "node -e \"console.log('test ok')\""
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,37 @@
+name: Build
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 要构建的版本号
+        required: true
+        default: '0.1.0'
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run tests
+        run: npm test
+      - name: Make dist
+        run: |
+          VERSION="${{ inputs.version }}"
+          if [ -z "$VERSION" ]; then VERSION="${GITHUB_REF_NAME#v}"; fi
+          mkdir -p dist
+          echo "version=$VERSION" > "dist/app-${VERSION}.txt"
+          echo "ref=${{ github.ref_name }}" >> "dist/app-${VERSION}.txt"
+          tar -czf "dist/publish-tools-ci-test-${VERSION}.tar.gz" "dist/app-${VERSION}.txt"
+          cat "dist/app-${VERSION}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-out
+          path: dist/*.tar.gz

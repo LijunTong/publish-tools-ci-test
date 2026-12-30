@@ -1,0 +1,13 @@
+# 只用来验证「工作流看起来会自己发布」的检测：不真的建 Release
+name: Echo Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "would run gh release create (dry echo only)"
