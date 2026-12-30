@@ -1,6 +1,6 @@
 {
   "name": "publish-tools-ci-test",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "publish-tools 的 CI 打包与发布流程测试项目",
   "main": "index.js",
   "scripts": {
