@@ -1,0 +1,18 @@
+name: Ping
+
+on:
+  workflow_dispatch:
+
+jobs:
+  u22:
+    runs-on: ubuntu-22.04
+    steps:
+      - run: echo hello-u22
+  u24:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo hello-u24
+  mac:
+    runs-on: macos-latest
+    steps:
+      - run: echo hello-mac
